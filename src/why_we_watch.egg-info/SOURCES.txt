@@ -1,0 +1,15 @@
+pyproject.toml
+src/why_we_watch/__init__.py
+src/why_we_watch/download.py
+src/why_we_watch/elo.py
+src/why_we_watch/match_videos.py
+src/why_we_watch/paths.py
+src/why_we_watch/seeding.py
+src/why_we_watch/simulate.py
+src/why_we_watch/teams.py
+src/why_we_watch/wikipedia.py
+src/why_we_watch/youtube.py
+src/why_we_watch.egg-info/PKG-INFO
+src/why_we_watch.egg-info/SOURCES.txt
+src/why_we_watch.egg-info/dependency_links.txt
+src/why_we_watch.egg-info/top_level.txt

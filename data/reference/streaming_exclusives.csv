@@ -1,0 +1,23 @@
+# Regular season games streamed nationally only on a streaming platform (not ordinary Thursday Night Football on Prime Video, which is part of the Thursday night slot).
+# Researched 2026-11-30 from the press releases and articles in source_url. confidence=low means only one secondary source confirmed it.
+season,week,away_team,home_team,platform,source_url,confidence
+2022,8,DEN,JAX,ESPN+,https://espnpressroom.com/us/press-releases/2022/10/nfl-on-espn-exclusive-coverage-of-denver-broncos-vs-jacksonville-jaguars-streams-live-at-930-a-m-et-on-october-30-from-london/,high
+2023,4,ATL,JAX,ESPN+,https://africa.espn.com/nfl/story/_/id/38446395/how-watch-jaguars-vs-falcons-london-game-2023,high
+2023,12,MIA,NYJ,Prime Video,https://www.aboutamazon.com/news/entertainment/nfl-black-friday-game-2023-miami-dolphins-vs-new-york-jets,high
+2023,16,BUF,LAC,Peacock,https://www.nbcsports.com/pressbox/press-releases/nbc-sports-acquires-extra-nfl-week-17-regular-season-game-to-be-played-saturday-jan-2-2027-at-4-30-pm-et-on-nbc-and-peacock,low
+2024,1,GB,PHI,Peacock,https://frontofficesports.com/nfl-exclusive-streaming-games-2024-2025-season,high
+2024,7,LAC,ARI,ESPN+,https://www.si.com/nfl/fans-crush-nfl-for-airing-cardinals-chargers-exclusively-on-espn,high
+2024,13,LV,KC,Prime Video,https://frontofficesports.com/nfl-exclusive-streaming-games-2024-2025-season,high
+2024,17,KC,PIT,Netflix,https://frontofficesports.com/nfl-exclusive-streaming-games-2024-2025-season,high
+2024,17,BAL,HOU,Netflix,https://frontofficesports.com/nfl-exclusive-streaming-games-2024-2025-season,high
+2025,1,KC,LAC,YouTube,https://frontofficesports.com/every-regular-season-nfl-exclusive-streaming-game-in-2025/,high
+2025,7,HOU,SEA,ESPN+,https://frontofficesports.com/every-regular-season-nfl-exclusive-streaming-game-in-2025/,high
+2025,13,CHI,PHI,Prime Video,https://frontofficesports.com/every-regular-season-nfl-exclusive-streaming-game-in-2025/,high
+2025,17,DAL,WAS,Netflix,https://frontofficesports.com/every-regular-season-nfl-exclusive-streaming-game-in-2025/,high
+2025,17,DET,MIN,Netflix,https://frontofficesports.com/every-regular-season-nfl-exclusive-streaming-game-in-2025/,high
+2025,17,BAL,GB,Peacock,https://www.nbcsports.com/pressbox/press-releases/peacock-to-exclusively-stream-national-coverage-of-baltimore-ravens-at-green-bay-packers-on-saturday-dec-27-at-8-p-m-et,high
+2026,1,SF,LA,Netflix,https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/rams-2026-home-game-against-49ers-will-be-played-in-melbourne-australia,high
+2026,12,GB,LA,Netflix,https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/,high
+2026,12,DEN,PIT,Prime Video,https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/,high
+2026,16,GB,CHI,Netflix,https://www.nfl.com/news/christmas-netflix-2026-nfl-schedule-release,high
+2026,16,BUF,DEN,Netflix,https://www.nfl.com/news/christmas-netflix-2026-nfl-schedule-release,high

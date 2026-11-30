@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Raw downloads are re-creatable and the YouTube API terms forbid committing raw API data.
+data/raw/
+# Processed tables are rebuilt from the cache by the scripts, and some will hold
+# per-video YouTube statistics, which must not be committed.
+data/processed/
