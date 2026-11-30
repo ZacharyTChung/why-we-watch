@@ -32,7 +32,7 @@
 ## M5. Explanation model — WAITING ON ZACH
 - docs/hypotheses.md is created. Zach writes his predictions there before any model is fit (CLAUDE.md section 3, stop 4).
 - Model code is written and tested on synthetic data but has not been run on real data: src/why_we_watch/models.py (PyMC multi-membership with brand = market + premium, ridge cross-check with blocked CV, week bootstrap) and tests/test_models.py (including the test that week shifts can't fake an effect).
-- Open decision for Zach: the main outcome is the one-day wiki_lift (as specified), and slot effects are also checked on the two-day version.
+- Main outcome: highlight views if the M1 coverage check passes once the YouTube key is in place; otherwise two-day wiki_lift. As of 2026-11-30 no .env file exists in ~/why-we-watch, so the YouTube pull has not run.
 - Next steps after "go": scripts/m5_explain.py (PyMC + ridge, both outcomes, robustness), then M6, then M7.
 
 ## Decision log
