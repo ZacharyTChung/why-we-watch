@@ -27,3 +27,9 @@
 
 ## M4. TV audience check — PENDING
 - Template data/reference/tv_audiences.csv and scripts/m4_tv_proxy_check.py are ready. It needs at least 40 games entered by Zach.
+
+## M5. Explanation model — WAITING ON ZACH
+- docs/hypotheses.md is created. Zach writes his predictions there before any model is fit (CLAUDE.md section 3, stop 4).
+- Model code is written and tested on synthetic data but has not been run on real data: src/why_we_watch/models.py (PyMC multi-membership with brand = market + premium, ridge cross-check with blocked CV, week bootstrap) and tests/test_models.py (including the test that week shifts can't fake an effect).
+- Open decision for Zach: the main outcome is the one-day wiki_lift (as specified), and slot effects are also checked on the two-day version.
+- Next steps after "go": scripts/m5_explain.py (PyMC + ridge, both outcomes, robustness), then M6, then M7.
