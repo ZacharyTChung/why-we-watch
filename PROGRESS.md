@@ -10,3 +10,9 @@
 - Skipped: the YouTube audit and the **go/no-go highlight coverage check (not run, no key)**.
 - Reference data added: data/reference/streaming_exclusives.csv (20 games, sourced; one row, 2023 BUF@LAC on Peacock, has low confidence), data/reference/playoff_seeds.csv.
 - Open question: the Wikimedia contact email. Requests currently go out with a descriptive User-Agent but no email.
+
+## M2. Season simulator and playoff leverage (2026-11-30) — done
+- Built: elo.py, seeding.py (official tiebreakers through strength of schedule, two-team and multi-team rules), simulate.py (20,000 vectorized simulations per week), scripts/m2_leverage.py, scripts/m2_seed_check.py.
+- **Seed check passes: 10 of 10 conference seedings for 2021-2025 reproduced exactly** (results/m2_seed_check.md).
+- Leverage computed for 103 season-weeks (2021-2025 weeks 1-18, 2026 weeks 1-13), about 6-10 s per week. Spread sigma fit only on earlier seasons (13.3 points before 2021).
+- Skipped: the nflseedR comparison, because R isn't installed. Simplifications: no simulated ties, and Elo is fixed within a simulated season (odds a bit overconfident).

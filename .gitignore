@@ -8,3 +8,4 @@ data/raw/
 # Processed tables are rebuilt from the cache by the scripts, and some will hold
 # per-video YouTube statistics, which must not be committed.
 data/processed/
+*.egg-info/

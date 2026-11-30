@@ -1,0 +1,158 @@
+game_id,season,team,qb_name,main_passer,attempts,agrees
+2021_01_LAC_WAS,2021,WAS,Ryan Fitzpatrick,T.Heinicke,15,False
+2021_02_CIN_CHI,2021,CHI,Andy Dalton,J.Fields,15,False
+2021_02_BUF_MIA,2021,MIA,Tua Tagovailoa,J.Brissett,44,False
+2021_04_BAL_DEN,2021,DEN,Teddy Bridgewater,D.Lock,24,False
+2021_08_TB_NO,2021,NO,Jameis Winston,T.Siemian,30,False
+2021_11_BAL_CHI,2021,CHI,Justin Fields,A.Dalton,25,False
+2021_13_IND_HOU,2021,HOU,Tyrod Taylor,D.Mills,16,False
+2022_02_SEA_SF,2022,SF,Trey Lance,J.Garoppolo,22,False
+2022_03_JAX_LAC,2022,LAC,Justin Herbery,J.Herbert,46,False
+2022_07_CHI_NE,2022,NE,Mac Jones,B.Zappe,23,False
+2022_08_LV_NO,2022,NO,Jameis Winston,A.Dalton,30,False
+2022_11_PHI_IND,2022,IND,Sam Ehlinger,M.Ryan,36,False
+2022_13_DEN_BAL,2022,BAL,Lamar Jackson,T.Huntley,34,False
+2022_13_MIA_SF,2022,SF,Jimmy Garoppolo,B.Purdy,40,False
+2022_14_BAL_PIT,2022,PIT,Kenny Pickett,M.Trubisky,31,False
+2022_14_NE_ARI,2022,ARI,Kyler Murray,C.McCoy,46,False
+2023_01_BUF_NYJ,2023,NYJ,Aaron Rodgers,Z.Wilson,23,False
+2023_05_TEN_IND,2023,IND,Anthony Richardson,G.Minshew,14,False
+2023_06_MIN_CHI,2023,CHI,Justin Fields,T.Bagent,15,False
+2023_08_JAX_PIT,2023,PIT,Kenny Pickett,M.Trubisky,29,False
+2023_13_ARI_PIT,2023,PIT,Kenny Pickett,M.Trubisky,17,False
+2023_14_DEN_LAC,2023,LAC,Justin Herbert,E.Stick,26,False
+2023_16_CLE_HOU,2023,HOU,Case Keenum,D.Mills,33,False
+2023_17_GB_MIN,2023,MIN,Jaren Hall,N.Mullens,23,False
+2024_04_PIT_IND,2024,IND,Anthony Richardson,J.Flacco,28,False
+2024_07_CIN_CLE,2024,CLE,Deshaun Watson,D.Thompson-Robinson,25,False
+2024_07_CAR_WAS,2024,WAS,Jayden Daniels,M.Mariota,24,False
+2024_08_ARI_MIA,2024,MIA,Tim Boyle,T.Tagovailoa,39,False
+2024_08_NYJ_NE,2024,NE,Drake Maye,J.Brissett,26,False
+2024_08_KC_LV,2024,LV,Aidan O'Connell,G.Minshew,35,False
+2024_10_NYG_CAR,2024,CAR,Andy Dalton,B.Young,26,False
+2024_10_PIT_WAS,2024,WAS,Marcus Mariota,J.Daniels,37,False
+2024_11_MIN_TEN,2024,TEN,Mason Rudolph,W.Levis,36,False
+2024_12_KC_CAR,2024,CAR,Andy Dalton,B.Young,37,False
+2024_12_DET_IND,2024,IND,Joe Flacco,A.Richardson,28,False
+2024_12_DAL_WAS,2024,WAS,Marcus Mariota,J.Daniels,42,False
+2024_13_HOU_JAX,2024,JAX,Trevor Lawrence,M.Jones,34,False
+2024_13_TEN_WAS,2024,WAS,Marcus Mariota,J.Daniels,32,False
+2024_13_TB_CAR,2024,CAR,Andy Dalton,B.Young,47,False
+2024_14_NO_NYG,2024,NYG,Tommy DeVito,D.Lock,52,False
+2024_14_JAX_TEN,2024,TEN,Mason Rudolph,W.Levis,34,False
+2024_15_WAS_NO,2024,NO,Jake Haener,S.Rattler,22,False
+2024_15_BAL_NYG,2024,NYG,Tommy DeVito,T.Boyle,25,False
+2024_15_CIN_TEN,2024,TEN,Will Levis,M.Rudolph,26,False
+2024_15_ATL_LV,2024,LV,Aidan O'Connell,D.Ridder,42,False
+2024_16_NYG_ATL,2024,ATL,Michael Penix Jr.,M.Penix,27,False
+2024_16_TEN_IND,2024,IND,Joe Flacco,A.Richardson,12,False
+2024_17_LV_NO,2024,NO,Jake Haener,S.Rattler,39,False
+2024_17_IND_NYG,2024,NYG,Tommy DeVito,D.Lock,23,False
+2024_17_DAL_PHI,2024,PHI,Jalen Hurts,K.Pickett,15,False
+2024_17_MIA_CLE,2024,CLE,Jameis Winston,D.Thompson-Robinson,48,False
+2024_18_CAR_ATL,2024,ATL,Michael Penix Jr.,M.Penix,39,False
+2024_18_CHI_GB,2024,GB,Jordan Love,M.Willis,17,False
+2024_18_BUF_NE,2024,NE,Joe Milton III,J.Milton,29,False
+2024_18_HOU_TEN,2024,TEN,Mason Rudolph,W.Levis,19,False
+2025_02_JAX_CIN,2025,CIN,Joe Burrow,J.Browning,33,False
+2025_07_CAR_NYJ,2025,NYJ,Justin Fields,T.Taylor,25,False
+2025_08_BUF_CAR,2025,CAR,Bryce Young,A.Dalton,31,False
+2025_08_TB_NO,2025,NO,Spencer Rattler,T.Shough,32,False
+2025_09_DEN_HOU,2025,HOU,C.J. Stroud,D.Mills,32,False
+2025_10_CLE_NYJ,2025,NYJ,Tyrod Taylor,J.Fields,14,False
+2025_11_CIN_PIT,2025,PIT,Aaron Rodgers,M.Rudolph,16,False
+2025_11_BAL_CLE,2025,CLE,Dillon Gabriel,S.Sanders,18,False
+2025_14_MIA_NYJ,2025,NYJ,Tyrod Taylor,B.Cook,36,False
+2025_16_NE_BAL,2025,BAL,Lamar Jackson,T.Huntley,11,False
+2025_17_NE_NYJ,2025,NYJ,Tyrod Taylor,B.Cook,34,False
+2025_18_KC_LV,2025,LV,Kenny Pickett,A.O'Connell,23,False
+2026_01_NE_SEA,2026,SEA,Sam Darnold,D.Lock,23,False
+2026_01_GB_MIN,2026,MIN,Kyler Murray,C.Wentz,23,False
+2026_02_CAR_ATL,2026,ATL,Tua Tagovailoa,C.Rush,18,False
+2026_03_SEA_WAS,2026,WAS,Jayden Daniels,M.Mariota,33,False
+2026_04_IND_WAS,2026,WAS,Marcus Mariota,A.Kaliakmanis,34,False
+2026_04_NYJ_CHI,2026,CHI,Case Keenum,T.Bagent,35,False
+2026_04_LAC_SEA,2026,SEA,Drew Lock,S.Darnold,25,False
+2026_05_SF_SEA,2026,SEA,Drew Lock,S.Darnold,34,False
+2026_05_BAL_ATL,2026,ATL,Michael Penix Jr.,M.Penix,35,False
+2026_06_CHI_ATL,2026,ATL,Michael Penix Jr.,M.Penix,40,False
+2026_07_SF_ATL,2026,ATL,Michael Penix Jr.,M.Penix,34,False
+2026_07_DAL_PHI,2026,PHI,Jalen Hurts,T.McKee,37,False
+2026_09_CIN_ATL,2026,ATL,Michael Penix Jr.,M.Penix,31,False
+2026_09_NYG_PHI,2026,PHI,Joe Milton III,J.Milton,41,False
+2026_10_KC_ATL,2026,ATL,Michael Penix Jr.,M.Penix,46,False
+2026_10_BUF_NYJ,2026,NYJ,Geno Smith,C.Klubnik,23,False
+2026_10_LA_ARI,2026,ARI,Gardner Minshew,C.Beck,23,False
+2026_10_LAC_BAL,2026,BAL,Tyler Huntley,J.Brissett,51,False
+2026_11_PIT_PHI,2026,PHI,Joe Milton III,J.Milton,24,False
+2021_02_HOU_CLE,2021,HOU,Tyrod Taylor,D.Mills,19,False
+2021_05_NYG_DAL,2021,NYG,Daniel Jones,M.Glennon,25,False
+2021_07_NYJ_NE,2021,NYJ,Zach Wilson,M.White,33,False
+2021_09_NYJ_IND,2021,NYJ,Mike White,J.Johnson,43,False
+2021_13_ARI_CHI,2021,ARI,Taysom Kyler Murray,K.Murray,16,False
+2021_14_BAL_CLE,2021,BAL,Lamar Jackson,T.Huntley,42,False
+2021_16_NYG_PHI,2021,NYG,Jake Fromm,M.Glennon,27,False
+2021_18_NO_ATL,2021,NO,Taysom Hill,T.Siemian,16,False
+2022_04_MIA_CIN,2022,MIA,Tua Tagovailoa,T.Bridgewater,23,False
+2022_04_NE_GB,2022,NE,Brian Hoyer,B.Zappe,18,False
+2022_05_MIA_NYJ,2022,MIA,Teddy Bridgewater,S.Thompson,35,False
+2022_09_CAR_CIN,2022,CAR,Phillip Walker,B.Mayfield,20,False
+2022_11_CAR_BAL,2022,CAR,Phillip Walker,B.Mayfield,37,False
+2022_15_PIT_CAR,2022,PIT,Kenny Pickett,M.Trubisky,23,False
+2022_17_MIA_NE,2022,MIA,Teddy Bridgewater,S.Thompson,22,False
+2022_17_IND_NYG,2022,IND,Nick Foles,S.Ehlinger,15,False
+2022_18_TB_ATL,2022,TB,Blaine Gabbert,T.Brady,17,False
+2023_02_IND_HOU,2023,IND,Anthony Richardson,G.Minshew,23,False
+2023_07_CLE_IND,2023,CLE,Deshaun Watson,P.Walker,34,False
+2023_08_ATL_TEN,2023,ATL,Desmond Ridder,T.Heinicke,22,False
+2023_09_MIN_ATL,2023,MIN,Jaren Hall,J.Dobbs,34,False
+2023_09_NYG_LV,2023,NYG,Daniel Jones,T.DeVito,26,False
+2023_10_NO_MIN,2023,NO,Derek Carr,J.Winston,26,False
+2023_15_NYJ_MIA,2023,NYJ,Zach Wilson,T.Siemian,28,False
+2023_17_TEN_HOU,2023,TEN,Will Levis,R.Tannehill,25,False
+2023_18_PHI_NYG,2023,PHI,Jalen Hurts,M.Mariota,23,False
+2024_04_TEN_MIA,2024,TEN,Will Levis,M.Rudolph,18,False
+2024_05_LV_DEN,2024,LV,Gardner Minshew,A.O'Connell,21,False
+2024_07_MIA_IND,2024,MIA,Tim Boyle,T.Huntley,15,False
+2024_07_LV_LA,2024,LV,Aidan O'Connell,G.Minshew,36,False
+2024_08_IND_HOU,2024,IND,Joe Flacco,A.Richardson,37,False
+2024_09_LV_CIN,2024,LV,Gardner Minshew,D.Ridder,20,False
+2024_09_WAS_NYG,2024,WAS,Marcus Mariota,J.Daniels,22,False
+2024_10_TEN_LAC,2024,TEN,Mason Rudolph,W.Levis,30,False
+2024_11_WAS_PHI,2024,WAS,Marcus Mariota,J.Daniels,36,False
+2024_11_IND_NYJ,2024,IND,Joe Flacco,A.Richardson,33,False
+2024_12_TEN_HOU,2024,TEN,Mason Rudolph,W.Levis,32,False
+2024_13_LV_KC,2024,LV,Gardner Minshew,A.O'Connell,38,False
+2024_13_IND_NE,2024,IND,Joe Flacco,A.Richardson,24,False
+2024_13_TEN_WAS,2024,TEN,Mason Rudolph,W.Levis,40,False
+2024_14_CAR_PHI,2024,CAR,Andy Dalton,B.Young,35,False
+2024_14_LV_TB,2024,LV,Gardner Minshew,A.O'Connell,20,False
+2024_16_NYG_ATL,2024,NYG,Tommy DeVito,D.Lock,42,False
+2024_16_CLE_CIN,2024,CLE,Jameis Winston,D.Thompson-Robinson,39,False
+2024_16_PHI_WAS,2024,PHI,Jalen Hurts,K.Pickett,27,False
+2024_16_NO_GB,2024,NO,Jake Haener,S.Rattler,33,False
+2024_17_ATL_WAS,2024,ATL,Michael Penix Jr.,M.Penix,37,False
+2024_18_WAS_DAL,2024,WAS,Jayden Daniels,M.Mariota,21,False
+2024_18_MIA_NYJ,2024,MIA,Tua Tagovailoa,T.Huntley,45,False
+2025_04_WAS_ATL,2025,WAS,Jayden Daniels,M.Mariota,30,False
+2025_08_WAS_KC,2025,WAS,Jayden Daniels,M.Mariota,32,False
+2025_11_NYJ_NE,2025,NYJ,Tyrod Taylor,J.Fields,28,False
+2025_14_IND_JAX,2025,IND,Daniel Jones,R.Leonard,31,False
+2025_14_WAS_MIN,2025,WAS,Marcus Mariota,J.Daniels,21,False
+2025_16_GB_CHI,2025,GB,Jordan Love,M.Willis,13,False
+2025_16_NYJ_NO,2025,NYJ,Tyrod Taylor,B.Cook,43,False
+2025_16_KC_TEN,2025,KC,Gardner Minshew,C.Oladokun,20,False
+2025_18_TEN_JAX,2025,TEN,Cam Ward,B.Allen,31,False
+2025_18_DAL_NYG,2025,DAL,Dak Prescott,J.Milton,13,False
+2026_02_NYG_LA,2026,NYG,Jaxson Dart,J.Winston,29,False
+2026_03_ATL_GB,2026,ATL,Michael Penix Jr.,M.Penix,26,False
+2026_03_SEA_WAS,2026,SEA,Drew Lock,S.Darnold,45,False
+2026_04_ATL_NO,2026,ATL,Michael Penix Jr.,M.Penix,21,False
+2026_06_SEA_DEN,2026,SEA,Drew Lock,S.Darnold,57,False
+2026_08_BAL_BUF,2026,BAL,Lamar Jackson,J.Fagnano,24,False
+2026_08_ATL_TB,2026,ATL,Michael Penix Jr.,M.Penix,24,False
+2026_10_NE_DET,2026,NE,Drake Maye,T.DeVito,28,False
+2026_10_SEA_LV,2026,SEA,Sam Darnold,D.Lock,20,False
+2026_12_PHI_DAL,2026,PHI,Joe Milton III,J.Milton,38,False
+2026_12_ATL_MIN,2026,ATL,Michael Penix Jr.,M.Penix,24,False
+2026_12_NE_LAC,2026,NE,Drake Maye,T.DeVito,24,False

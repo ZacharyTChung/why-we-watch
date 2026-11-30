@@ -19,3 +19,30 @@ The YouTube side (`youtube.py`, `match_videos.py`) is written and tested but has
 - *Why Wikipedia pageviews as an attention measure?* It is free, daily, per team, and goes back years. Its weakness is that it measures curiosity on one website, mostly from English speakers, not viewing.
 - *Why does the chart peak the day after the game?* Wikipedia days are UTC. A 4:25pm Eastern game ends after 7pm Eastern, which is already after midnight UTC for night games, and people look teams up after the game.
 - *What happens if YouTube's uploads list does not reach 2021?* The plan is: uploads playlist first (1 quota unit per 50 videos), then the channel's season playlists, then weekly-window search only as a last resort (100 units a call). Each video records which method found it.
+
+## M2. Season simulator and playoff leverage
+
+**What was built.**
+- `elo.py`: a team-strength rating updated after every game since 1999. The 1999-2020 games only warm the ratings up.
+- `seeding.py`: the NFL's playoff seeding rules, with the official tiebreakers through strength of schedule.
+- `simulate.py`: plays out the rest of a season 20,000 times before each week. For every game that week it measures how much winning versus losing changes each team's chance of making the playoffs (playoff leverage) and of winning its division (division leverage).
+- `scripts/m2_seed_check.py` runs the seeding code on the real 2021-2025 final standings and compares it with the real seeds in `results/m2_seed_check.md`: **10 of 10 conference seedings match exactly.**
+
+**Why it was built that way.**
+- *One record table, many questions.* A season is stored as three 32x32 tables: wins, ties and games between every pair of teams. Head-to-head, division record, conference record, common games, strength of victory and strength of schedule are all just sums over rows and columns of those tables. So the same small functions serve both the real seasons and every simulated one.
+- *Win percentage, not wins.* Ties count as half a win, and teams are ranked by percentage. That is what put 9-7-1 Pittsburgh above 9-8 Indianapolis in 2021. The canceled 2022 Bills vs Bengals game is simply missing, so both teams played 16 games. Both cases have tests.
+- *Two-team and multi-team ties are different.* With three or more tied teams, head-to-head only counts as a "sweep" (one team beat all the others). When a step knocks some teams out, the procedure starts over with the teams left. A test builds a case where skipping that restart gives the wrong team. For wild cards, only the best-placed team from each division can take part in a tie.
+- *Market odds for this week, Elo for later weeks.* The betting line is the best available guess for the game being scored. The moneylines (with the bookmaker's cut removed) are used first, then the spread (a normal model whose spread of outcomes, 13.3 points, was fit only on seasons before the one being scored). Later games use Elo, because betting lines for them don't exist yet.
+- *Speed.* Each simulated season is seeded with the real tiebreakers. To stay at about 10 seconds a week, the simulator only works out who makes the playoffs, not the order of the seeds, and only runs tiebreakers when teams are actually tied.
+
+**Simplifications to know about.**
+- Simulated games never end in a tie (about 1 in 300 real games do).
+- Elo ratings stay fixed for the rest of a simulated season, so the playoff odds are a little too confident.
+- Leverage is 0 when a team's fate was already settled in all 20,000 runs.
+- nflseedR could not be used for validation because R isn't installed. The exact seed reproduction and the per-step tiebreaker tests stand in for it.
+
+**Interview questions to expect.**
+- *What is leverage, in one sentence?* How much a single game moves a team's playoff chances: P(playoffs if they win) minus P(playoffs if they lose).
+- *Why not just use "games back" or standings?* Leverage accounts for the schedule left, the tiebreakers and the strength of every other contender at once.
+- *How do you know the tiebreakers are right?* They reproduce every real seed from 2021-2025, including the three-way 2023 NFC tie for the 1 seed, and each step has a hand-built test.
+- *What about Week 18 teams resting starters?* Leverage is computed per team, so a game can be zero for one side and huge for the other. That is exactly the "one team has nothing to play for" case.
