@@ -1,7 +1,24 @@
 {
-  "status": "pending",
-  "games_entered": 0,
-  "games_matched": 0,
+  "status": "done",
+  "games_entered": 73,
+  "games_matched": 73,
   "unknown_game_ids": [],
-  "by_season": []
+  "by_season": [
+    {
+      "season": 2025,
+      "games": 68,
+      "log_highlight_views": null,
+      "wiki_lift": 0.36601007814116626,
+      "wiki_lift_p": 0.0021441212692033134,
+      "wiki_lift_one_day": 0.296877386076747,
+      "wiki_lift_one_day_p": 0.013954713238523538,
+      "wiki_log_views": 0.5053634146299364,
+      "wiki_log_views_p": 1.1054377013482367e-05
+    }
+  ],
+  "robustness_all_rows": {
+    "wiki_lift": 0.39537807701242506,
+    "wiki_lift_one_day": 0.33402497652944035,
+    "wiki_log_views": 0.5163564561895851
+  }
 }

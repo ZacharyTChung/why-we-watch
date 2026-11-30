@@ -24,7 +24,9 @@ PROXIES = {
 
 
 def main():
-    tv = pd.read_csv(paths.REFERENCE_DIR / "tv_audiences.csv")
+    tv = pd.read_csv(paths.REFERENCE_DIR / "tv_audiences.csv", comment="#")
+    if "like_for_like" not in tv.columns:
+        tv["like_for_like"] = True
     games = pd.read_parquet(paths.PROCESSED_DIR / "games_table.parquet")
     merged = tv.merge(games, on="game_id", how="inner")
     unknown_ids = sorted(set(tv["game_id"]) - set(games["game_id"]))
@@ -39,6 +41,11 @@ def main():
                   "(game_id, viewers_millions, source_url) and rerun this script.", ""]
     else:
         summary["status"] = "done"
+        all_rows = merged
+        merged = merged[merged["like_for_like"]]
+        lines += [f"{len(all_rows)} games have a sourced TV audience; {len(merged)} are like-for-like "
+                  "full audiences and are used below. The partial ones (one network of a doubleheader, "
+                  "or TV-only without streaming) are only in the robustness row.", ""]
         lines += ["Spearman rank correlation between TV viewers and each proxy, within each season "
                   "(Nielsen's 2025 method change means seasons are never pooled on raw numbers).", "",
                   "| Season | Games | " + " | ".join(PROXIES.values()) + " |",
@@ -60,6 +67,18 @@ def main():
                 cells.append(f"{correlation:.2f} (p={p_value:.2f})")
             summary["by_season"].append(row)
             lines.append(f"| {season} | {len(season_rows)} | " + " | ".join(cells) + " |")
+        # Robustness: include the partial audiences too.
+        for season, season_rows in all_rows.groupby("season"):
+            cells = []
+            for column in PROXIES:
+                usable = season_rows.dropna(subset=[column])
+                if len(usable) < MINIMUM_GAMES_PER_SEASON:
+                    cells.append("n/a")
+                    continue
+                correlation, p_value = spearmanr(usable["viewers_millions"], usable[column])
+                summary.setdefault("robustness_all_rows", {})[column] = float(correlation)
+                cells.append(f"{correlation:.2f} (p={p_value:.2f})")
+            lines.append(f"| {season}, incl. partial | {len(season_rows)} | " + " | ".join(cells) + " |")
     if unknown_ids:
         lines += ["", "game_ids in the CSV that are not in the games table: " + ", ".join(unknown_ids)]
 

@@ -25,8 +25,9 @@
 - Found: one-day Wikipedia lift overstates night slots (UTC day boundary). See the decision log below.
 - 18 streaming-exclusive games are in the table.
 
-## M4. TV audience check — PENDING
-- Template data/reference/tv_audiences.csv and scripts/m4_tv_proxy_check.py are ready. It needs at least 40 games entered by Zach.
+## M4. TV audience check — done (data collected by Claude, awaiting Zach's spot-check)
+- data/reference/tv_audiences.csv: 73 sourced 2025 national-window games (68 like-for-like). Collected by Claude on 2026-11-30, marked in the file header, with 10 rows flagged spot_check=True. Skipped: 2025_07_HOU_SEA (only a doubleheader average was published).
+- Spearman with TV viewers (2025, n=68): two-day wiki_lift 0.37, one-day 0.30, two-day level 0.51, YouTube n/a (no key).
 
 ## M5. Explanation model — WAITING ON ZACH
 - docs/hypotheses.md is created. Zach writes his predictions there before any model is fit (CLAUDE.md section 3, stop 4).

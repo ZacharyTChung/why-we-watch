@@ -66,6 +66,21 @@ The YouTube side (`youtube.py`, `match_videos.py`) is written and tested but has
 
 ## M4. Do the proxies track real TV audiences?
 
-**Status: pending.** `data/reference/tv_audiences.csv` is an empty template (game_id, viewers_millions, source_url). Once it has at least 40 games, `scripts/m4_tv_proxy_check.py` reports, season by season, the rank correlation between TV viewers and each proxy (highlight views, Wikipedia lift, day-after views). Seasons are never pooled, because Nielsen changed its method in 2025.
+**What was built.** `data/reference/tv_audiences.csv` has 73 national-window 2025 games: Thursday, Sunday and Monday night, holidays, Saturdays, international and streaming exclusives. Claude collected them from network press releases, NFL Media and Nielsen-quoting trade reports. Every row has a source_url and the exact quote, and 10 random rows are flagged for Zach to spot-check. `scripts/m4_tv_proxy_check.py` computes the Spearman rank correlation between TV viewers and each attention proxy.
 
-**Interview question to expect.** *Why rank correlation within a season?* Raw TV numbers aren't comparable across seasons, and a few huge games (Thanksgiving, Christmas) would dominate a plain correlation.
+**Result (2025, 68 like-for-like games).**
+- Wikipedia two-day lift: rho = 0.37.
+- One-day lift: rho = 0.30.
+- Two-day level of views: rho = 0.51.
+- YouTube highlight views: not yet (no API key).
+
+So the Wikipedia measures track real audiences only moderately. The two-day window tracks them better than the one-day window, which supports the switch. The level tracks TV better than the lift does, probably because big audiences go with big brands, and the lift divides each team's brand baseline out.
+
+**Why it was built that way.**
+- *One season only.* Nielsen changed to "Big Data + Panel" for 2025, so earlier numbers aren't comparable.
+- *Like-for-like rows only for the main number.* On ESPN doubleheader nights the press release sometimes gives one network's audience, not the game's total. Those 5 rows are kept but flagged.
+- *Rank correlation.* A few huge holiday games (57.2 million for Chiefs-Cowboys on Thanksgiving) would dominate a plain correlation.
+
+**Interview questions to expect.**
+- *Is 0.37 good?* It is a real but loose link. Wikipedia lift is a proxy for interest, not a measure of viewing. That is why M5 checks whether the main conclusions hold on both proxies.
+- *Mixed measurement bases?* Even within 2025, some figures include streaming and some exclude home-market broadcast (NFL Network's international games). Ranks soften this but don't remove it. It is listed in the limits.
