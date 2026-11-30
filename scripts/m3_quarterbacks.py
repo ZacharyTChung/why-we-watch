@@ -14,7 +14,7 @@ import json
 
 import pandas as pd
 
-from why_we_watch import paths, wikipedia
+from why_we_watch import features, paths, wikipedia
 
 BASELINE_DAYS_BEFORE_SEASON = 60
 
@@ -79,6 +79,7 @@ def preseason_baselines(qb_titles, games):
 def main():
     all_games = pd.read_csv(paths.NFLVERSE_DIR / "games.csv")
     games = all_games[all_games["season"].isin(paths.SEASONS) & (all_games["game_type"] == "REG")]
+    games = features.fix_qb_names(games)
     starters = starting_quarterbacks(games[games["result"].notna()])
 
     checked = spot_check_against_play_by_play(starters)

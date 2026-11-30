@@ -158,13 +158,18 @@ def wikipedia_features(games, team_views):
             baseline = float(views.reindex(quiet_days).median())
             buzz_mean = float(views.reindex(buzz_days).mean())
             views_after = float(views.get(day_after, np.nan))
+            views_game_day = float(views.get(pd.Timestamp(game.gameday), np.nan))
             row[f"{side}_wiki_baseline"] = baseline
             row[f"{side}_buzz"] = np.log(buzz_mean + 1) - np.log(baseline + 1)
             row[f"{side}_wiki_views_day_after"] = views_after
             row[f"{side}_wiki_lift"] = np.log(views_after + 1) - np.log(baseline + 1)
+            # Two-day version: game day + day after, so the spike is caught
+            # whether the game ends before or after midnight UTC.
+            row[f"{side}_wiki_lift_two_day"] = np.log((views_game_day + views_after) / 2 + 1) - np.log(baseline + 1)
         rows.append(row)
     wiki = pd.DataFrame(rows)
     wiki["wiki_lift"] = (wiki["home_wiki_lift"] + wiki["away_wiki_lift"]) / 2
+    wiki["wiki_lift_two_day"] = (wiki["home_wiki_lift_two_day"] + wiki["away_wiki_lift_two_day"]) / 2
     wiki["wiki_log_views_day_after"] = (np.log(wiki["home_wiki_views_day_after"] + 1)
                                         + np.log(wiki["away_wiki_views_day_after"] + 1)) / 2
     return wiki
@@ -174,9 +179,19 @@ def wikipedia_features(games, team_views):
 # The full table
 # ---------------------------------------------------------------------------
 
+def fix_qb_names(games):
+    """Apply the hand-checked typo fixes in data/reference/qb_name_fixes.csv."""
+    fixes = pd.read_csv(paths.REFERENCE_DIR / "qb_name_fixes.csv", comment="#")
+    games = games.copy()
+    for fix in fixes.itertuples():
+        is_this_game = (games["game_id"] == fix.game_id) & (games[fix.column] == fix.wrong_name)
+        games.loc[is_this_game, fix.column] = fix.correct_name
+    return games
+
+
 def load_completed_regular_season(all_games):
     is_ours = all_games["season"].isin(paths.SEASONS) & (all_games["game_type"] == "REG")
-    games = all_games[is_ours & all_games["result"].notna()].copy()
+    games = fix_qb_names(all_games[is_ours & all_games["result"].notna()])
     games["kickoff_utc"] = match_videos.kickoff_times_utc(games)
     return games.sort_values("kickoff_utc").reset_index(drop=True)
 

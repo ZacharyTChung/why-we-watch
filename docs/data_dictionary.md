@@ -76,6 +76,7 @@ Wikipedia days are UTC days. A team's "game days" are its game date and the day 
 | home_wiki_views_day_after, away_wiki_views_day_after | post | Views on the UTC day after game day |
 | home_wiki_lift, away_wiki_lift | post | log(day-after views + 1) minus log(baseline + 1) |
 | wiki_lift | post | **Outcome.** Average of the two teams' lifts |
+| home_wiki_lift_two_day, away_wiki_lift_two_day, wiki_lift_two_day | post | Same as the lifts but using the average of game day and the day after. Night games end after midnight UTC, so the one-day version partly counts the game itself for night slots and not for afternoon slots; this version is the check on slot effects |
 | wiki_log_views_day_after | post | Average of the two teams' log(day-after views + 1). A level, not a lift (see docs/explained.md, M5) |
 
 ## YouTube outcome

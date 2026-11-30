@@ -1,0 +1,5 @@
+# Typos in nflverse games.csv quarterback names, fixed before any lookup.
+# Each fix is confirmed by the play-by-play main passer for that game (results/m3_qb_spot_check_disagreements.csv).
+game_id,column,wrong_name,correct_name,evidence
+2022_03_JAX_LAC,home_qb_name,Justin Herbery,Justin Herbert,play-by-play main passer J.Herbert
+2021_13_ARI_CHI,away_qb_name,Taysom Kyler Murray,Kyler Murray,play-by-play main passer K.Murray

@@ -7,7 +7,6 @@ game_id,season,team,qb_name,main_passer,attempts,agrees
 2021_11_BAL_CHI,2021,CHI,Justin Fields,A.Dalton,25,False
 2021_13_IND_HOU,2021,HOU,Tyrod Taylor,D.Mills,16,False
 2022_02_SEA_SF,2022,SF,Trey Lance,J.Garoppolo,22,False
-2022_03_JAX_LAC,2022,LAC,Justin Herbery,J.Herbert,46,False
 2022_07_CHI_NE,2022,NE,Mac Jones,B.Zappe,23,False
 2022_08_LV_NO,2022,NO,Jameis Winston,A.Dalton,30,False
 2022_11_PHI_IND,2022,IND,Sam Ehlinger,M.Ryan,36,False
@@ -89,7 +88,6 @@ game_id,season,team,qb_name,main_passer,attempts,agrees
 2021_05_NYG_DAL,2021,NYG,Daniel Jones,M.Glennon,25,False
 2021_07_NYJ_NE,2021,NYJ,Zach Wilson,M.White,33,False
 2021_09_NYJ_IND,2021,NYJ,Mike White,J.Johnson,43,False
-2021_13_ARI_CHI,2021,ARI,Taysom Kyler Murray,K.Murray,16,False
 2021_14_BAL_CLE,2021,BAL,Lamar Jackson,T.Huntley,42,False
 2021_16_NYG_PHI,2021,NYG,Jake Fromm,M.Glennon,27,False
 2021_18_NO_ATL,2021,NO,Taysom Hill,T.Siemian,16,False

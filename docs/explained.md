@@ -46,3 +46,26 @@ The YouTube side (`youtube.py`, `match_videos.py`) is written and tested but has
 - *Why not just use "games back" or standings?* Leverage accounts for the schedule left, the tiebreakers and the strength of every other contender at once.
 - *How do you know the tiebreakers are right?* They reproduce every real seed from 2021-2025, including the three-way 2023 NFC tie for the 1 seed, and each step has a hand-built test.
 - *What about Week 18 teams resting starters?* Leverage is computed per team, so a game can be zero for one side and huge for the other. That is exactly the "one team has nothing to play for" case.
+
+## M3. One row per game
+
+**What was built.** `src/why_we_watch/features.py` and `scripts/m3_build_games_table.py` build `data/processed/games_table.parquet`: 1,537 completed regular season games (2021 through 2026 Week 12) with every column described in `docs/data_dictionary.md`. `scripts/m3_quarterbacks.py` finds each starting quarterback's Wikipedia article and their preseason pageviews. `scripts/build_team_markets.py` writes metro populations from the Census.
+
+**Why it was built that way.**
+- *Every column is tagged "pre" or "post" kickoff.* Drama and the outcomes are post. Everything used for prediction is pre. A test blows up all pageviews from game day onward and checks that buzz and baselines don't move by even one decimal place.
+- *Baseline = median of the 28 days before, skipping game days.* The median ignores one-off spikes. Skipping the team's game days and the day after keeps last week's game from inflating the "normal" level.
+- *Day after, in UTC.* Wikipedia counts days in UTC. A Sunday night game ends around 4am UTC, so its spike lands on the next UTC day. That also means the one-day "day after" window catches part of night games but only the aftermath of afternoon games. A two-day version (`wiki_lift_two_day`) is built too, and it roughly halves the night-slot advantage. Both are reported.
+- *Star power is the quarterback's fame before the season.* Median Wikipedia views over the 60 days before the opener, so it can't be inflated by what happens during the season. 129 quarterbacks were matched; disambiguation pages like "Josh Allen" are handled by trying "(American football)" and "(quarterback)" titles first and requiring the article's opening to say "quarterback". Two names in nflverse were typos ("Justin Herbery", "Taysom Kyler Murray"). They are fixed in `data/reference/qb_name_fixes.csv`, with the play-by-play as evidence.
+- *Spot check of starters.* In 95% of team-games, the listed starter also threw the most passes. The rest are mostly starters hurt or benched mid-game. The listed starter is kept, because that is who people expected to watch.
+- *Market size from the Census.* Metro population is a clean, citable number. Teams that share a metro (Giants and Jets, Rams and Chargers) each get the full metro.
+- *Slots.* International and holiday games are classified first, because a 9:30am London game isn't really "Sunday early". Two neutral-site games were moved inside the US by weather (a hurricane in 2021, a snowstorm in 2022) and are not "international".
+
+**Interview questions to expect.**
+- *How do you know there is no leakage?* Every pre-kickoff Wikipedia feature uses only days that end by 00:00 UTC on game day, earlier than any kickoff, and the corruption test proves it.
+- *Why is Wikipedia lift a ratio to the team's own baseline?* So that a big-brand team's everyday traffic doesn't count as game attention. Brand still shows up: Dallas, Green Bay and Kansas City have the highest average lift.
+
+## M4. Do the proxies track real TV audiences?
+
+**Status: pending.** `data/reference/tv_audiences.csv` is an empty template (game_id, viewers_millions, source_url). Once it has at least 40 games, `scripts/m4_tv_proxy_check.py` reports, season by season, the rank correlation between TV viewers and each proxy (highlight views, Wikipedia lift, day-after views). Seasons are never pooled, because Nielsen changed its method in 2025.
+
+**Interview question to expect.** *Why rank correlation within a season?* Raw TV numbers aren't comparable across seasons, and a few huge games (Thanksgiving, Christmas) would dominate a plain correlation.

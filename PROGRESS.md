@@ -16,3 +16,14 @@
 - **Seed check passes: 10 of 10 conference seedings for 2021-2025 reproduced exactly** (results/m2_seed_check.md).
 - Leverage computed for 103 season-weeks (2021-2025 weeks 1-18, 2026 weeks 1-13), about 6-10 s per week. Spread sigma fit only on earlier seasons (13.3 points before 2021).
 - Skipped: the nflseedR comparison, because R isn't installed. Simplifications: no simulated ties, and Elo is fixed within a simulated season (odds a bit overconfident).
+
+## M3. One row per game (2026-11-30) — done (YouTube outcome empty)
+- data/processed/games_table.parquet: 1,537 completed regular season games (2021-2025 all, 2026 through Week 12 Sunday). All columns are in docs/data_dictionary.md.
+- Check passes: no unexplained missing values (results/m3_missing_values.md). wiki_lift is missing for the 10 games on 2026-11-29 (their day after is past the freeze), and log_highlight_views is empty (no key).
+- Leakage test passes (tests/test_features.py).
+- Quarterbacks: 129 matched to Wikipedia, all "sure" (opening text says quarterback). The 2 nflverse name typos are fixed in data/reference/qb_name_fixes.csv. Starter spot check: 95.0% agree with the play-by-play main passer.
+- Found: one-day Wikipedia lift overstates night slots (UTC day boundary). Added wiki_lift_two_day as the check.
+- 18 streaming-exclusive games are in the table.
+
+## M4. TV audience check — PENDING
+- Template data/reference/tv_audiences.csv and scripts/m4_tv_proxy_check.py are ready. It needs at least 40 games entered by Zach.
