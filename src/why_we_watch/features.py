@@ -161,17 +161,24 @@ def wikipedia_features(games, team_views):
             views_game_day = float(views.get(pd.Timestamp(game.gameday), np.nan))
             row[f"{side}_wiki_baseline"] = baseline
             row[f"{side}_buzz"] = np.log(buzz_mean + 1) - np.log(baseline + 1)
+            # Main outcome: the average of game day and the day after (UTC).
+            # Wikipedia days are UTC, so a night game's live finish falls on the
+            # next UTC day while an afternoon game's falls on game day. Using
+            # both days counts the finish for every slot alike. One day alone
+            # would let the finish count only for night games, which biases
+            # drama and slot effects.
+            two_day_views = (views_game_day + views_after) / 2
+            row[f"{side}_wiki_views_game_day"] = views_game_day
             row[f"{side}_wiki_views_day_after"] = views_after
-            row[f"{side}_wiki_lift"] = np.log(views_after + 1) - np.log(baseline + 1)
-            # Two-day version: game day + day after, so the spike is caught
-            # whether the game ends before or after midnight UTC.
-            row[f"{side}_wiki_lift_two_day"] = np.log((views_game_day + views_after) / 2 + 1) - np.log(baseline + 1)
+            row[f"{side}_wiki_lift"] = np.log(two_day_views + 1) - np.log(baseline + 1)
+            # Robustness check: the day after only.
+            row[f"{side}_wiki_lift_one_day"] = np.log(views_after + 1) - np.log(baseline + 1)
+            row[f"{side}_wiki_log_views"] = np.log(two_day_views + 1)
         rows.append(row)
     wiki = pd.DataFrame(rows)
     wiki["wiki_lift"] = (wiki["home_wiki_lift"] + wiki["away_wiki_lift"]) / 2
-    wiki["wiki_lift_two_day"] = (wiki["home_wiki_lift_two_day"] + wiki["away_wiki_lift_two_day"]) / 2
-    wiki["wiki_log_views_day_after"] = (np.log(wiki["home_wiki_views_day_after"] + 1)
-                                        + np.log(wiki["away_wiki_views_day_after"] + 1)) / 2
+    wiki["wiki_lift_one_day"] = (wiki["home_wiki_lift_one_day"] + wiki["away_wiki_lift_one_day"]) / 2
+    wiki["wiki_log_views"] = (wiki["home_wiki_log_views"] + wiki["away_wiki_log_views"]) / 2
     return wiki
 
 

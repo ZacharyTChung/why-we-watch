@@ -73,11 +73,12 @@ Wikipedia days are UTC days. A team's "game days" are its game date and the day 
 |---|---|---|
 | home_wiki_baseline, away_wiki_baseline | pre | Median daily views over the 28 days before game day, skipping the team's game days |
 | home_buzz, away_buzz | pre | log(mean views over the 3 days before game day + 1) minus log(baseline + 1). The last day used ends at 00:00 UTC on game day, before any kickoff (tested) |
+| home_wiki_views_game_day, away_wiki_views_game_day | post | Views on the UTC game day (it contains the game for afternoon kickoffs) |
 | home_wiki_views_day_after, away_wiki_views_day_after | post | Views on the UTC day after game day |
-| home_wiki_lift, away_wiki_lift | post | log(day-after views + 1) minus log(baseline + 1) |
-| wiki_lift | post | **Outcome.** Average of the two teams' lifts |
-| home_wiki_lift_two_day, away_wiki_lift_two_day, wiki_lift_two_day | post | Same as the lifts but using the average of game day and the day after. Night games end after midnight UTC, so the one-day version partly counts the game itself for night slots and not for afternoon slots; this version is the check on slot effects |
-| wiki_log_views_day_after | post | Average of the two teams' log(day-after views + 1). A level, not a lift (see docs/explained.md, M5) |
+| home_wiki_lift, away_wiki_lift | post | log(average of game-day and day-after views + 1) minus log(baseline + 1) |
+| wiki_lift | post | **Wikipedia outcome (main).** Average of the two teams' two-day lifts. Two days because Wikipedia days are UTC: a night game's live finish lands on the next UTC day while an afternoon game's lands on game day, so a one-day window would count the finish for night games only and bias the drama and slot effects |
+| home_wiki_lift_one_day, away_wiki_lift_one_day, wiki_lift_one_day | post | Robustness check: the same lift using the day after only |
+| home_wiki_log_views, away_wiki_log_views, wiki_log_views | post | log(two-day average views + 1): a level, not a lift |
 
 ## YouTube outcome
 

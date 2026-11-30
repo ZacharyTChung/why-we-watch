@@ -34,6 +34,13 @@ WIKIPEDIA_API_URL = "https://en.wikipedia.org/w/api.php"
 PAGEVIEWS_START = "20210501"
 PAGEVIEWS_END = "20261129"
 
+# Days after the main window that games still need (the day after the 2026-11-29
+# games). They are fetched as a separate, small file that is only cached once
+# the API has published every day in it, so a run made before the data exists
+# simply tries again next time instead of caching an empty answer.
+PAGEVIEWS_EXTENSION_START = "20261130"
+PAGEVIEWS_EXTENSION_END = "20261130"
+
 SECONDS_BETWEEN_WIKIMEDIA_CALLS = 1.0
 MAX_RETRIES = 6
 
@@ -129,6 +136,40 @@ def fetch_pageviews(article_title):
         timestamp = item["timestamp"]  # like "2026112500"
         day = f"{timestamp[0:4]}-{timestamp[4:6]}-{timestamp[6:8]}"
         views_by_day[day] = item["views"]
+    return views_by_day
+
+
+def fetch_pageviews_extension(article_title):
+    """Views for the extension days, or {} if they are not published yet.
+
+    Offline, a missing extension file is skipped (not an error): it only means
+    those days had not been published when the cache was last filled.
+    """
+    cache_path = (paths.WIKIPEDIA_DIR / "pageviews_extension"
+                  / f"{safe_file_name(article_title)}_{PAGEVIEWS_EXTENSION_START}_{PAGEVIEWS_EXTENSION_END}.json")
+    if cache_path.exists():
+        items = json.loads(cache_path.read_text())["items"]
+    elif is_offline():
+        return {}
+    else:
+        article_in_url = quote(article_title.replace(" ", "_"), safe="")
+        url = PAGEVIEWS_URL.format(article=article_in_url, start=PAGEVIEWS_EXTENSION_START,
+                                   end=PAGEVIEWS_EXTENSION_END)
+        response = polite_get(url, headers={"User-Agent": wikimedia_user_agent()})
+        if response.status_code == 404:
+            return {}
+        response.raise_for_status()
+        items = response.json()["items"]
+        published_days = {item["timestamp"][:8] for item in items}
+        if PAGEVIEWS_EXTENSION_END in published_days:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cache_path.write_text(json.dumps({"article": article_title, "items": items}))
+        else:
+            return {}  # not complete yet: use nothing, try again on the next run
+    views_by_day = {}
+    for item in items:
+        timestamp = item["timestamp"]
+        views_by_day[f"{timestamp[0:4]}-{timestamp[4:6]}-{timestamp[6:8]}"] = item["views"]
     return views_by_day
 
 

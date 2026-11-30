@@ -1,10 +1,10 @@
 # Regular season games streamed nationally only on a streaming platform (not ordinary Thursday Night Football on Prime Video, which is part of the Thursday night slot).
-# Researched 2026-11-30 from the press releases and articles in source_url. confidence=low means only one secondary source confirmed it.
+# Researched 2026-11-30 from the press releases and articles in source_url. confidence=low means only one secondary source confirmed it. The 2023 BUF@LAC row was confirmed by Zach with the NBC press release on 2026-11-30.
 season,week,away_team,home_team,platform,source_url,confidence
 2022,8,DEN,JAX,ESPN+,https://espnpressroom.com/us/press-releases/2022/10/nfl-on-espn-exclusive-coverage-of-denver-broncos-vs-jacksonville-jaguars-streams-live-at-930-a-m-et-on-october-30-from-london/,high
 2023,4,ATL,JAX,ESPN+,https://africa.espn.com/nfl/story/_/id/38446395/how-watch-jaguars-vs-falcons-london-game-2023,high
 2023,12,MIA,NYJ,Prime Video,https://www.aboutamazon.com/news/entertainment/nfl-black-friday-game-2023-miami-dolphins-vs-new-york-jets,high
-2023,16,BUF,LAC,Peacock,https://www.nbcsports.com/pressbox/press-releases/nbc-sports-acquires-extra-nfl-week-17-regular-season-game-to-be-played-saturday-jan-2-2027-at-4-30-pm-et-on-nbc-and-peacock,low
+2023,16,BUF,LAC,Peacock,https://nbcsportsgrouppressbox.com/2023/12/20/josh-allen-and-bills-visit-chargers-in-first-ever-peacock-exclusive-nfl-game-this-saturday-at-8-p-m-et-following-bengals-steelers-at-430-p-m-et-on-nbc-peacock-and-universo,high
 2024,1,GB,PHI,Peacock,https://frontofficesports.com/nfl-exclusive-streaming-games-2024-2025-season,high
 2024,7,LAC,ARI,ESPN+,https://www.si.com/nfl/fans-crush-nfl-for-airing-cardinals-chargers-exclusively-on-espn,high
 2024,13,LV,KC,Prime Video,https://frontofficesports.com/nfl-exclusive-streaming-games-2024-2025-season,high

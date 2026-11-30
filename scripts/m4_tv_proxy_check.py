@@ -17,8 +17,9 @@ MINIMUM_GAMES = 40
 MINIMUM_GAMES_PER_SEASON = 8
 PROXIES = {
     "log_highlight_views": "YouTube highlight views (log)",
-    "wiki_lift": "Wikipedia lift",
-    "wiki_log_views_day_after": "Wikipedia day-after views (log)",
+    "wiki_lift": "Wikipedia lift (two-day, main)",
+    "wiki_lift_one_day": "Wikipedia lift (day after only)",
+    "wiki_log_views": "Wikipedia views, two-day level (log)",
 }
 
 

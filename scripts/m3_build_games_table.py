@@ -8,7 +8,7 @@ import json
 
 import pandas as pd
 
-from why_we_watch import features, paths, youtube
+from why_we_watch import features, paths, wikipedia, youtube
 
 KEY_COLUMNS = [
     "home_elo_pre", "away_elo_pre", "home_win_pct_before", "away_win_pct_before",
@@ -35,7 +35,10 @@ def explain_missing(games, column):
 
 def main():
     all_games = pd.read_csv(paths.NFLVERSE_DIR / "games.csv")
-    team_views = pd.read_parquet(paths.PROCESSED_DIR / "team_daily_views.parquet")
+    # Rebuilt from the cache each run so any newly published days (the day
+    # after the last games before the freeze) are picked up automatically.
+    team_views = wikipedia.team_daily_views()
+    team_views.to_parquet(paths.PROCESSED_DIR / "team_daily_views.parquet")
     markets = pd.read_csv(paths.REFERENCE_DIR / "team_markets.csv", comment="#")
     qb_views = pd.read_parquet(paths.PROCESSED_DIR / "qb_preseason_views.parquet")
     leverage = pd.read_parquet(paths.PROCESSED_DIR / "leverage.parquet")

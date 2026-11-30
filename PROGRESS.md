@@ -22,7 +22,7 @@
 - Check passes: no unexplained missing values (results/m3_missing_values.md). wiki_lift is missing for the 10 games on 2026-11-29 (their day after is past the freeze), and log_highlight_views is empty (no key).
 - Leakage test passes (tests/test_features.py).
 - Quarterbacks: 129 matched to Wikipedia, all "sure" (opening text says quarterback). The 2 nflverse name typos are fixed in data/reference/qb_name_fixes.csv. Starter spot check: 95.0% agree with the play-by-play main passer.
-- Found: one-day Wikipedia lift overstates night slots (UTC day boundary). Added wiki_lift_two_day as the check.
+- Found: one-day Wikipedia lift overstates night slots (UTC day boundary). See the decision log below.
 - 18 streaming-exclusive games are in the table.
 
 ## M4. TV audience check — PENDING
@@ -33,3 +33,8 @@
 - Model code is written and tested on synthetic data but has not been run on real data: src/why_we_watch/models.py (PyMC multi-membership with brand = market + premium, ridge cross-check with blocked CV, week bootstrap) and tests/test_models.py (including the test that week shifts can't fake an effect).
 - Open decision for Zach: the main outcome is the one-day wiki_lift (as specified), and slot effects are also checked on the two-day version.
 - Next steps after "go": scripts/m5_explain.py (PyMC + ridge, both outcomes, robustness), then M6, then M7.
+
+## Decision log
+- 2026-11-30 (Zach): the main Wikipedia outcome is now the **two-day lift** (average of game day and the day after, UTC) as `wiki_lift`. The one-day version is kept as `wiki_lift_one_day` for robustness, and drama and slot are reported on both. Reason: with UTC days, the one-day measure includes the live finish only for night games, which biases drama as well as slot. Effect: correlation of lift with late_swing rises from 0.074 to 0.120, and the night-slot gap over Sunday early shrinks by about half.
+- 2026-11-30 (Zach): 2023 BUF@LAC is confirmed as a Peacock exclusive (NBC Sports Group press release), now high confidence. All 20 streaming rows are high confidence.
+- 2026-11-30: Nov 30 pageviews (the day after the 10 games on Nov 29) were not published yet at 23:47 UTC. download.py now fetches those days as a separate extension file that is cached only once complete, and scripts/m3_build_games_table.py rebuilds team views every run, so **the next run fills those 10 games automatically**.
