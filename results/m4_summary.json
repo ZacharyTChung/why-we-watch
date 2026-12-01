@@ -1,24 +1,130 @@
 {
   "status": "done",
   "games_entered": 73,
-  "games_matched": 73,
-  "unknown_game_ids": [],
-  "by_season": [
-    {
-      "season": 2025,
-      "games": 68,
-      "log_highlight_views": null,
-      "wiki_lift": 0.36601007814116626,
-      "wiki_lift_p": 0.0021441212692033134,
-      "wiki_lift_one_day": 0.296877386076747,
-      "wiki_lift_one_day_p": 0.013954713238523538,
-      "wiki_log_views": 0.5053634146299364,
-      "wiki_log_views_p": 1.1054377013482367e-05
-    }
+  "games_like_for_like": 68,
+  "seasons": [
+    2025
   ],
-  "robustness_all_rows": {
-    "wiki_lift": 0.39537807701242506,
-    "wiki_lift_one_day": 0.33402497652944035,
-    "wiki_log_views": 0.5163564561895851
-  }
+  "proxies_checked": [
+    "wiki_views_total",
+    "wiki_excess",
+    "wiki_lift",
+    "wiki_lift_one_day"
+  ],
+  "proxies_not_available": [
+    "log_highlight_views"
+  ],
+  "results": {
+    "plain": {
+      "wiki_views_total": {
+        "rho": 0.48381894029354033,
+        "ci95": [
+          0.2467677521815624,
+          0.6733868999056426
+        ],
+        "difference_from_raw": 0.0,
+        "difference_ci95": [
+          0.0,
+          0.0
+        ],
+        "difference_within_noise": true
+      },
+      "wiki_excess": {
+        "rho": 0.45308444070270154,
+        "ci95": [
+          0.21874174057013654,
+          0.6499937441321357
+        ],
+        "difference_from_raw": -0.028849409429449316,
+        "difference_ci95": [
+          -0.10701349943927624,
+          0.03609731211075441
+        ],
+        "difference_within_noise": true
+      },
+      "wiki_lift": {
+        "rho": 0.36601007814116626,
+        "ci95": [
+          0.107593077365294,
+          0.5845040845295367
+        ],
+        "difference_from_raw": -0.11636806437659819,
+        "difference_ci95": [
+          -0.3395246183937275,
+          0.09835227956337388
+        ],
+        "difference_within_noise": true
+      },
+      "wiki_lift_one_day": {
+        "rho": 0.296877386076747,
+        "ci95": [
+          0.020391635286998788,
+          0.5370915388021602
+        ],
+        "difference_from_raw": -0.18551954235042342,
+        "difference_ci95": [
+          -0.4179419486252176,
+          0.04081871192725868
+        ],
+        "difference_within_noise": true
+      }
+    },
+    "slot_adjusted": {
+      "wiki_views_total": {
+        "rho": 0.4044472014308335,
+        "ci95": [
+          0.15898825734888652,
+          0.6471747828332935
+        ],
+        "difference_from_raw": 0.0,
+        "difference_ci95": [
+          0.0,
+          0.0
+        ],
+        "difference_within_noise": true
+      },
+      "wiki_excess": {
+        "rho": 0.37300784462733017,
+        "ci95": [
+          0.10951702054673729,
+          0.6111062115002042
+        ],
+        "difference_from_raw": -0.03791807122636441,
+        "difference_ci95": [
+          -0.11603740170657141,
+          0.027447944426810138
+        ],
+        "difference_within_noise": true
+      },
+      "wiki_lift": {
+        "rho": 0.24192163079626516,
+        "ci95": [
+          -0.046904617684944735,
+          0.4811002161274322
+        ],
+        "difference_from_raw": -0.1900212448195268,
+        "difference_ci95": [
+          -0.4305451425777073,
+          0.041774766292379646
+        ],
+        "difference_within_noise": true
+      },
+      "wiki_lift_one_day": {
+        "rho": 0.16803771499253004,
+        "ci95": [
+          -0.1391813139652869,
+          0.4632550765693625
+        ],
+        "difference_from_raw": -0.25050179231780345,
+        "difference_ci95": [
+          -0.5385655927896541,
+          0.011892015671677936
+        ],
+        "difference_within_noise": true
+      }
+    }
+  },
+  "games_used": 68,
+  "main_wikipedia_outcome": "wiki_excess",
+  "excess_clearly_worse_than_raw": false
 }

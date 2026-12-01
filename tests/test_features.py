@@ -103,3 +103,22 @@ def test_records_going_in_count_ties_as_half():
     assert records.loc["a", "home_win_pct_before"] == 0.5  # no games yet
     assert records.loc["b", "home_ties_before"] == 1
     assert records.loc["c", "home_win_pct_before"] == pytest.approx(1.5 / 2)
+
+
+def test_excess_transform_handles_negatives_and_is_symmetric():
+    values = features.excess_transform([-4200.0, 0.0, 4200.0])
+    assert values[1] == 0.0
+    assert values[0] == pytest.approx(-values[2])
+    # Near zero it is almost a straight line: half the scale gives about 0.48.
+    assert features.excess_transform([features.EXCESS_SCALE_VIEWS / 2])[0] == pytest.approx(0.481, abs=0.01)
+
+
+def test_excess_scale_matches_typical_baseline():
+    """The fixed scale should stay close to the median team baseline in the data."""
+    from why_we_watch import paths
+    table_path = paths.PROCESSED_DIR / "games_table.parquet"
+    if not table_path.exists():
+        pytest.skip("games table not built yet")
+    games = pd.read_parquet(table_path)
+    baselines = pd.concat([games["home_wiki_baseline"], games["away_wiki_baseline"]])
+    assert abs(baselines.median() / features.EXCESS_SCALE_VIEWS - 1) < 0.1

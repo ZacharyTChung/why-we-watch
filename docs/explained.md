@@ -60,7 +60,19 @@ The YouTube side (`youtube.py`, `match_videos.py`) is written and tested but has
 - *Market size from the Census.* Metro population is a clean, citable number. Teams that share a metro (Giants and Jets, Rams and Chargers) each get the full metro.
 - *Slots.* International and holiday games are classified first, because a 9:30am London game isn't really "Sunday early". Two neutral-site games were moved inside the US by weather (a hurricane in 2021, a snowstorm in 2022) and are not "international".
 
+- *Three ways to measure Wikipedia attention, because they answer different questions.*
+  - **Raw views** (`wiki_views_total`): how many people read the two teams' pages. Big brands win automatically, even on days with no game.
+  - **Lift** (`wiki_lift`): the log of game views over each team's own normal. It measures the *surge*. Dividing by the baseline removes most of the brand, so a brand effect estimated on lift would mean "Dallas fans surge more than Dallas fans usually read", not "Dallas games draw more attention". It is kept as the surge outcome for drama and stakes.
+  - **Excess views** (`wiki_excess`, main): extra readers above each team's normal, in raw counts, added over both teams. It keeps brand (a Cowboys game adds more extra readers than a Jaguars game with the same percentage surge) but removes everyday traffic that isn't about the game.
+- *The asinh transform.* Excess views are counts with a long right tail (median 5,500 extra views a day, max 42,800), so a few huge games would dominate a plain regression. The usual fix is a log, but an excess can in principle be negative (a quiet week, or a game nobody cared about), and log(negative) does not exist. asinh(z) = log(z + sqrt(z^2 + 1)) works for any number:
+  - It is symmetric: asinh(-z) = -asinh(z).
+  - Near zero it is almost a straight line (asinh(z) is about z).
+  - For big z it is almost a log (asinh(z) is about log(2z)), so a model coefficient reads roughly like a percentage change for typical games.
+  - We use asinh(excess / 2,100), where 2,100 is about a team's median daily baseline. That number sets where "straight line" turns into "log": an excess smaller than about one normal day of views is treated nearly linearly, bigger ones on a log scale.
+  - In 2021-2026 no game actually has negative excess (game days always beat the baseline), so here it behaves like a log of the scaled excess. asinh is still the safe choice, because it never breaks on new data.
+
 **Interview questions to expect.**
+- *Why not log(excess + constant)?* The constant is arbitrary and changes the answer for small values. asinh handles zero and negatives without one, and the only choice, the scale, has a meaning (one typical day of views).
 - *How do you know there is no leakage?* Every pre-kickoff Wikipedia feature uses only days that end by 00:00 UTC on game day, earlier than any kickoff, and the corruption test proves it.
 - *Why is Wikipedia lift a ratio to the team's own baseline?* So that a big-brand team's everyday traffic doesn't count as game attention. Brand still shows up: Dallas, Green Bay and Kansas City have the highest average lift.
 
@@ -68,13 +80,23 @@ The YouTube side (`youtube.py`, `match_videos.py`) is written and tested but has
 
 **What was built.** `data/reference/tv_audiences.csv` has 73 national-window 2025 games: Thursday, Sunday and Monday night, holidays, Saturdays, international and streaming exclusives. Claude collected them from network press releases, NFL Media and Nielsen-quoting trade reports. Every row has a source_url and the exact quote, and 10 random rows are flagged for Zach to spot-check. `scripts/m4_tv_proxy_check.py` computes the Spearman rank correlation between TV viewers and each attention proxy.
 
-**Result (2025, 68 like-for-like games).**
-- Wikipedia two-day lift: rho = 0.37.
-- One-day lift: rho = 0.30.
-- Two-day level of views: rho = 0.51.
-- YouTube highlight views: not yet (no API key).
+**Result (2025, 68 like-for-like games, Spearman with 95% bootstrap intervals).**
 
-So the Wikipedia measures track real audiences only moderately. The two-day window tracks them better than the one-day window, which supports the switch. The level tracks TV better than the lift does, probably because big audiences go with big brands, and the lift divides each team's brand baseline out.
+| Proxy | As measured | Slot average removed |
+|---|---|---|
+| Raw views | 0.48 [0.25, 0.67] | 0.40 [0.16, 0.65] |
+| Excess views | 0.45 [0.22, 0.65] | 0.37 [0.11, 0.61] |
+| Two-day lift | 0.37 [0.11, 0.58] | 0.24 [-0.05, 0.48] |
+| One-day lift | 0.30 [0.02, 0.54] | 0.17 [-0.14, 0.46] |
+
+- Every Wikipedia measure tracks TV audiences, but only moderately.
+- With 68 games, the gaps between measures are **within noise**: every paired difference from raw views has a 95% interval that includes zero.
+- The ordering is consistent, though: raw is about the same as excess, both are above two-day lift, and two-day lift is above one-day lift.
+- Once slot is removed, the two lifts' intervals reach below zero. Lift is the weakest guide to which games inside the same slot drew bigger audiences, which is the comparison the models make.
+- Excess views was not clearly worse than raw views, so by Zach's rule it is the main Wikipedia outcome.
+- YouTube highlight views get the same table once the key works.
+
+**Why removing the slot average matters.** Night and holiday games draw bigger TV audiences and bigger Wikipedia spikes simply because of when they air. The plain correlation partly just says "both know Thanksgiving is big". The models compare games with slot controlled, so the slot-adjusted column is the honest test of whether a proxy tells games in the same slot apart.
 
 **Why it was built that way.**
 - *One season only.* Nielsen changed to "Big Data + Panel" for 2025, so earlier numbers aren't comparable.

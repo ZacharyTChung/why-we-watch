@@ -173,13 +173,46 @@ def wikipedia_features(games, team_views):
             row[f"{side}_wiki_lift"] = np.log(two_day_views + 1) - np.log(baseline + 1)
             # Robustness check: the day after only.
             row[f"{side}_wiki_lift_one_day"] = np.log(views_after + 1) - np.log(baseline + 1)
-            row[f"{side}_wiki_log_views"] = np.log(two_day_views + 1)
+            row[f"{side}_wiki_two_day_views"] = two_day_views
+            # Excess: extra views per day above the team's normal, in raw counts.
+            row[f"{side}_wiki_excess_views"] = two_day_views - baseline
         rows.append(row)
     wiki = pd.DataFrame(rows)
     wiki["wiki_lift"] = (wiki["home_wiki_lift"] + wiki["away_wiki_lift"]) / 2
     wiki["wiki_lift_one_day"] = (wiki["home_wiki_lift_one_day"] + wiki["away_wiki_lift_one_day"]) / 2
-    wiki["wiki_log_views"] = (wiki["home_wiki_log_views"] + wiki["away_wiki_log_views"]) / 2
+
+    # Raw views: both teams' two-day views added together (a level, brand included).
+    wiki["wiki_views_total"] = wiki["home_wiki_two_day_views"] + wiki["away_wiki_two_day_views"]
+    wiki["wiki_log_views"] = np.log(wiki["wiki_views_total"] + 1)
+
+    # Excess views: both teams' extra views above their baselines, in counts.
+    # A big brand's game adds more extra readers than a small brand's game with
+    # the same percentage surge, so brand stays in this measure, while each
+    # team's everyday traffic (which is not about this game) is taken out.
+    wiki["wiki_excess_views"] = wiki["home_wiki_excess_views"] + wiki["away_wiki_excess_views"]
+    wiki["wiki_excess"] = excess_transform(wiki["wiki_excess_views"])
     return wiki
+
+
+# Scale for the excess transform: about the median daily baseline of a team (2,136 views), measured
+# over every team-game in 2021-2026 (a pre-kickoff quantity, so no outcome data).
+# Fixed here so the transform never changes between runs or between training
+# and test data. tests/test_features.py checks it against the data.
+EXCESS_SCALE_VIEWS = 2100.0
+
+
+def excess_transform(excess_views):
+    """asinh(excess / scale).
+
+    Excess can be negative (a game nobody cared about, a quiet week), so a log
+    cannot be used. asinh behaves like a straight line near zero and like a
+    log for large values: asinh(z) is about log(2z) when z is big, and
+    asinh(-z) = -asinh(z). Dividing by a typical baseline first sets where the
+    switch from "straight line" to "log" happens: excesses smaller than about
+    one normal day of views are treated almost linearly, and bigger ones on a
+    log scale, so one blockbuster game can't dominate the fit.
+    """
+    return np.arcsinh(np.asarray(excess_views, dtype=float) / EXCESS_SCALE_VIEWS)
 
 
 # ---------------------------------------------------------------------------

@@ -15,7 +15,7 @@ KEY_COLUMNS = [
     "home_log_market", "away_log_market", "home_qb_log_views", "away_qb_log_views",
     "late_swing", "total_swing", "late_favorite_flips", "lead_changes", "final_margin",
     "home_playoff_leverage", "away_playoff_leverage", "slot", "games_in_same_window",
-    "home_buzz", "away_buzz", "wiki_lift", "log_highlight_views",
+    "home_buzz", "away_buzz", "wiki_lift", "wiki_excess", "log_highlight_views",
 ]
 
 
@@ -28,7 +28,7 @@ def explain_missing(games, column):
         side = column.split("_")[0]
         names = sorted(missing_rows[f"{side}_qb_name"].fillna("(no name)").unique())
         return "No Wikipedia article was found for: " + ", ".join(names)
-    if column == "wiki_lift":
+    if column in ("wiki_lift", "wiki_excess"):
         return "Day-after pageviews are not out yet (day after the data freeze): " + ", ".join(missing_rows["game_id"])
     return "UNEXPLAINED: " + ", ".join(missing_rows["game_id"].head(20))
 

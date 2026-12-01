@@ -76,9 +76,14 @@ Wikipedia days are UTC days. A team's "game days" are its game date and the day 
 | home_wiki_views_game_day, away_wiki_views_game_day | post | Views on the UTC game day (it contains the game for afternoon kickoffs) |
 | home_wiki_views_day_after, away_wiki_views_day_after | post | Views on the UTC day after game day |
 | home_wiki_lift, away_wiki_lift | post | log(average of game-day and day-after views + 1) minus log(baseline + 1) |
-| wiki_lift | post | **Wikipedia outcome (main).** Average of the two teams' two-day lifts. Two days because Wikipedia days are UTC: a night game's live finish lands on the next UTC day while an afternoon game's lands on game day, so a one-day window would count the finish for night games only and bias the drama and slot effects |
+| wiki_lift | post | **"Surge" outcome** for drama and stakes: average of the two teams' two-day lifts (surge compared with each team's own normal; most brand signal is divided out). Two days because Wikipedia days are UTC: a night game's live finish lands on the next UTC day while an afternoon game's lands on game day, so a one-day window would count the finish for night games only and bias the drama and slot effects |
 | home_wiki_lift_one_day, away_wiki_lift_one_day, wiki_lift_one_day | post | Robustness check: the same lift using the day after only |
-| home_wiki_log_views, away_wiki_log_views, wiki_log_views | post | log(two-day average views + 1): a level, not a lift |
+| home_wiki_two_day_views, away_wiki_two_day_views | post | Each team's average daily views over game day and the day after |
+| wiki_views_total | post | Raw views: the two teams' two-day views added together (brand included) |
+| wiki_log_views | post | log(wiki_views_total + 1) |
+| home_wiki_excess_views, away_wiki_excess_views | post | Two-day views minus the team's baseline, in raw counts (extra readers per day) |
+| wiki_excess_views | post | Both teams' excess views added together |
+| wiki_excess | post | **Main Wikipedia outcome** (decided 2026-11-30, see PROGRESS.md): asinh(wiki_excess_views / 2,100). The scale is about the median team baseline; see docs/explained.md for the transform |
 
 ## YouTube outcome
 
